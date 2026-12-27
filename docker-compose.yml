@@ -1,0 +1,13 @@
+version: "3.8"
+
+services:
+  hybrid-ai:
+    build: .
+    ports:
+      - "8001:8001"
+    env_file:
+      - .env
+    volumes:
+      - ./ml_data.json:/app/ml_data.json
+      - ./ml_model.joblib:/app/ml_model.joblib
+    restart: unless-stopped
